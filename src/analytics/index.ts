@@ -288,13 +288,14 @@ export function analyze(data: Dataset, timezone: string): Recap {
   const stats = statistics(data.current, data.profile.login, localTime)
   const previous = matchingYear(data)
   const prior = previous ? statistics(previous, data.profile.login, localTime) : null
+  const sameSource = !!data.current.searchMetrics === !!previous?.searchMetrics
   const comparableLanguageBytes = Boolean(stats.languages.length && prior?.languages.length &&
-    ![...data.current.notes,...(previous?.notes??[])].some(note=>note.includes('language readings were unavailable')))
+    sameSource && !data.current.incompleteLanguages && !previous?.incompleteLanguages)
   const changes = [
     change('Contributions', stats.total, prior?.total ?? null),
     change('Active days', stats.active, prior?.active ?? null),
-    change('Commits', data.current.commits, previous?.commits ?? null),
-    change('Pull requests', data.current.prs, previous?.prs ?? null),
+    change('Commits', data.current.commits, sameSource ? previous?.commits ?? null : null),
+    change('Pull requests', data.current.prs, sameSource ? previous?.prs ?? null : null),
     change('Code reviews', data.current.reviews, previous?.reviews ?? null),
     change('Repositories', data.current.repoCount, previous?.repoCount ?? null),
     change('Longest streak', stats.streak?.longest ?? null, prior?.streak?.longest ?? null),

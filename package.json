@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "e2e": "playwright test",
     "preview": "vite preview",
-    "worker": "wrangler dev --port 8787 --var SITE_URL:http://127.0.0.1:5173/"
+    "worker": "wrangler dev --port 8787 --var SITE_URL:http://127.0.0.1:5173/",
+    "setup:github": "node scripts/setup-github.mjs"
   },
   "repository": {
     "type": "git",
@@ -28,10 +29,8 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
-    "d3-scale": "^4.0.3",
     "lucide-react": "^1.94.0",
     "mediabunny": "^1.66.8",
-    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -41,7 +40,6 @@
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/d3-scale": "^4.0.9",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

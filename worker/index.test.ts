@@ -67,6 +67,14 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('public Worker endpoints', () => {
+  it('uses the same public result for a recap and the subsequent README image', async () => {
+    const { request } = fixture()
+    await request('recap?user=alice&year=2025')
+    const image = await request('card?user=alice&year=2025')
+    expect(image.status).toBe(200)
+    expect(fetchYear).not.toHaveBeenCalled()
+    expect(fetchDataset).toHaveBeenCalledOnce()
+  })
   it('normalizes public cache keys and excludes auth data from public lookups', async () => {
     const { request, cache, limiter } = fixture()
     const first = await request('recap?user=Alice&year=2025', { headers: { Origin: origin, Authorization: 'Bearer example' } })

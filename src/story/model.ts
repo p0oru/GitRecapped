@@ -105,8 +105,10 @@ export function storyFrame(recap: Recap, index: number) {
       headline = `Hey ${shortName}.`
       kicker = 'Your GitHub year in review'
       add('GitHub', `@${profile.login}`)
-      add('Year', current.year)
-      note = `Here's what you built in ${current.year}.`
+      add('Year', String(current.year))
+      note = profile.createdAt && profile.createdAt.slice(0, 10) > current.through
+        ? `This account was created in ${profile.createdAt.slice(0, 4)}, after your chosen year.`
+        : stats.total === 0 ? `GitHub recorded no contributions for ${current.year}.` : `Here's what you built in ${current.year}.`
       break
     case 'year':
       headline = 'Your year in code.'
@@ -114,7 +116,7 @@ export function storyFrame(recap: Recap, index: number) {
       add('Commits', current.commits)
       add('Active days', stats.active)
       add('Contributions per active day', stats.average)
-      note = current.days == null ? 'GitHub contribution calendar data is unavailable.' : `GitHub contribution calendar through ${day(current.through)}.`
+      note = current.days == null ? 'GitHub contribution calendar data is unavailable.' : `GitHub contribution calendar through ${day(current.through)}.${current.searchMetrics?' Commit totals use public search.':''}`
       break
     case 'month':
       headline = month ? `${month} led the year.` : slide.title
@@ -123,7 +125,7 @@ export function storyFrame(recap: Recap, index: number) {
       note = month ? 'Monthly counts come from your GitHub contribution calendar.' : stats.total === 0 ? 'Your contribution calendar shows no activity this year.' : 'The contribution calendar is unavailable.'
       break
     case 'streak':
-      headline = streak?.longest ? `${num(streak.longest)} days in a row.` : slide.title
+      headline = streak?.longest === 1 ? 'One active day at a time.' : streak?.longest ? `${num(streak.longest)} days in a row.` : slide.title
       add('Longest streak', streak?.longest)
       add('Longest inactive period', streak ? `${num(streak.inactive)} days` : null)
       add('Active days', pct(stats.activePercent))
@@ -148,7 +150,7 @@ export function storyFrame(recap: Recap, index: number) {
       headline = 'You showed up here.'
       add('Repositories contributed to', current.repoCount)
       for (const repo of repos.slice(0, 5)) add(repo.name, repo.count, repo.language || undefined)
-      note = repos.length ? 'Repository counts reflect activity GitHub could attribute to individual public repositories.' : 'Repository-level counts are unavailable for this year.'
+      note = current.searchMetrics && repos.length ? 'Sampled from available public activity. See Methodology for coverage.' : repos.length ? 'Repository counts reflect activity GitHub could attribute to individual public repositories.' : 'Repository-level counts are unavailable for this year.'
       break
     case 'impact':
       headline = recap.privateIncluded ? 'Your GitHub activity.' : 'Your work in public.'

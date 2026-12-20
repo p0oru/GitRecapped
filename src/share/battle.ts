@@ -18,7 +18,9 @@ export function battleRows(left: Recap, right: Recap) {
   return categories.map(([label, read]) => {
     const a = read(left)
     const b = read(right)
-    const win: Outcome = a == null || b == null ? 'Unavailable' : a === b ? 'Tie' : a > b ? 'left' : 'right'
+    const mixed = !!left.current.searchMetrics !== !!right.current.searchMetrics
+    const incompatible = mixed && ['Commits', 'Pull requests', 'Languages sampled'].includes(label)
+    const win: Outcome = incompatible || a == null || b == null ? 'Unavailable' : a === b ? 'Tie' : a > b ? 'left' : 'right'
     return { label, a, b, win }
   })
 }

@@ -228,6 +228,7 @@ export async function supplement(
   const languageReadings = (await enrichment).filter(Boolean).length
   if (sample.length) {
     year.notes.push(`Language percentages use current byte counts from ${languageReadings} of ${sample.length} sampled high-activity public repositories.`)
-    if (languageReadings < sample.length) year.notes.push('Some sampled repository language readings were unavailable.')
+    year.incompleteLanguages = languageReadings < sample.length
+    if (year.incompleteLanguages) year.notes.push('Some sampled repository language readings were unavailable.')
   }
 }

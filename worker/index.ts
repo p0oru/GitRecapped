@@ -77,7 +77,7 @@ async function route(request: Request, url: URL, site: URL, env: Env, context: C
   const variant = url.searchParams.get('variant') ?? 'full'
   const privacy = url.searchParams.get('private')
   if (!loginPattern.test(user) || user.length > 39) return jsonError('Enter a valid GitHub username.', 400)
-  if (!/^\d{4}$/.test(inputYear) || year < 2008 || year > currentYear) return jsonError('Select an available GitHub year.', 400)
+  if (!/^\d{4}$/.test(inputYear) || year < 2007 || year > currentYear) return jsonError('Select an available GitHub year.', 400)
   if (privacy !== null && (isCard || privacy !== '1')) return jsonError('This URL does not support that privacy option.', 400)
   if (isCard && theme !== 'light' && theme !== 'dark') return jsonError('Choose a light or dark card theme.', 400)
   if (isCard && variant !== 'full' && variant !== 'compact') return jsonError('Choose a full or compact card.', 400)
@@ -101,7 +101,9 @@ async function route(request: Request, url: URL, site: URL, env: Env, context: C
   }
 
   const key = new URL(url.pathname, url.origin)
-  key.search = new URLSearchParams({ user, year: String(year), cache: '2' }).toString()
+  key.search = new URLSearchParams({ user, year: String(year), cache: '3' }).toString()
+  const publicKey = new URL(key)
+  publicKey.pathname = '/api/recap'
   if (isCard) {
     key.searchParams.set('theme', theme)
     key.searchParams.set('variant', variant)
@@ -111,9 +113,12 @@ async function route(request: Request, url: URL, site: URL, env: Env, context: C
   if (cached) return cached
   if (!await allowed(env.PUBLIC_LIMIT, request)) return rateLimited()
 
-  const data = isCard ? await fetchYear(user, year) : await fetchDataset(user, year, { signal: request.signal })
+  const publicResult = isCard ? await cache?.match(publicKey.href).catch(() => undefined) : null
+  const data = publicResult ? await publicResult.json() as Awaited<ReturnType<typeof fetchDataset>>
+    : isCard ? await fetchYear(user, year) : await fetchDataset(user, year, { signal: request.signal })
   if (data.privateIncluded) return jsonError('The public recap is unavailable.', 502)
-  const missingActivity = (period: typeof data.current) => period.days === null || period.commits === null
+  const missingActivity = (period: typeof data.current) =>
+    period.days === null || period.commits === null || period.incompleteLanguages || period.searchMetrics
   const partial = missingActivity(data.current) || (data.previous !== null && missingActivity(data.previous))
   const lifetime = partial ? 60 : year < currentYear ? 6 * 3600 : 15 * 60
   const headers = new Headers({ 'Cache-Control': `public, max-age=${lifetime}` })

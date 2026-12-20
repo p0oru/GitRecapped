@@ -266,7 +266,7 @@ export function Landing(props: LandingProps) {
               <button className="gr-generate" type="submit">Generate recap <ArrowRight size={21} aria-hidden="true" /></button>
               {error && <p className="gr-form-error" role="alert">{error}</p>}
               <p className="gr-form-help" id={helpId}><Check size={14} aria-hidden="true" /> Public recaps are free and require no sign-in.</p>
-              
+
             </form>
           </div>
           <RecapPreview year={year} onDemo={onDemo} />

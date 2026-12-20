@@ -15,6 +15,12 @@ Public requests run without a GitHub token. The worker reads the public profile,
 
 [GitHub contribution rules](https://docs.github.com/en/account-and-profile/concepts/contributions-on-your-profile) · [Repository languages REST API](https://docs.github.com/en/rest/repos/repos#list-repository-languages) · [Commits REST API](https://docs.github.com/en/rest/commits/commits#list-commits) · [Searching issues and pull requests](https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests) · [Events REST API](https://docs.github.com/en/rest/activity/events#list-public-events-for-a-user)
 
+## Fallback sources
+
+If GitHub does not return a complete calendar, the public Worker can request the username and year from [Jo Gruber’s GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). It accepts a result only when every required date has an integer count. The mirror may lag behind GitHub. Private requests never use this service.
+
+When the monthly profile timeline is incomplete, [GitHub REST search](https://docs.github.com/en/rest/search/search) can supply public commit counts by author date and issue and pull request counts by creation date. Incomplete search responses do not count. GitHub indexes commits under different rules from the contribution calendar. The app marks these results and avoids comparing search counts to profile counts. Review totals remain unavailable. This path samples the first 100 results per category for repository activity, checks the author's login and date for the schedule, and deduplicates matching commit IDs. The repository total remains unavailable when coverage is incomplete.
+
 ## Private activity
 
 If a signed-in developer opts in, the worker queries the GraphQL `viewer` and checks the login. It requests only daily counts and period totals for commits, opened pull requests and issues, and reviews. GitHub decides which contributions the authorization can see. Activity in a repository may be restricted by the app's access to it and by GitHub's privacy settings.

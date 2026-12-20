@@ -10,7 +10,7 @@ Personal records include the highest-count day and the most active rolling seven
 
 ## Commit schedule
 
-The schedule uses attributable public commit timestamps from the available sample. Commits are assigned to a local hour and weekday in the selected time zone. The time zone only affects the schedule, schedule-based archetypes and the Coding DNA derived from them. The contribution calendar keeps GitHub's dates.
+The schedule uses attributable public commit author dates from the available sample. Commits are assigned to a local hour and weekday in the selected time zone. The time zone only affects the schedule, schedule-based archetypes and the Coding DNA derived from them. The contribution calendar keeps GitHub's dates.
 
 Weekends are Saturdays and Sundays. Morning covers 5 a.m. through 11:59 a.m. Evening covers 5 p.m. through 11:59 p.m. Each share divides the number of matching sample timestamps by the total sample size. The heatmap counts timestamps in each weekday and hour. Ties for a peak go to the earlier hour or the earlier weekday in a Sunday-first week. With no timestamps there is no peak or schedule pattern to infer. Commit timestamps can be sparse and describe when commits were recorded.
 
