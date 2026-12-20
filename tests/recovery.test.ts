@@ -64,3 +64,39 @@ it('does not compare profile and search counts or incomplete language samples', 
   dataset.current.incompleteLanguages = true
   expect(analyze(dataset, 'UTC').changes.some((row) => row.label.endsWith(' share'))).toBe(false)
 })
+
+it('recovers public JSON without sending credentials or contacting web-only endpoints', async () => {
+  const { directPublic } = await import('../src/data/direct')
+  const calendar = demo(2025).current.days
+  const request = vi.fn(async (url: string, options: RequestInit) => {
+    expect(options.credentials).toBe('omit')
+    expect(options.referrerPolicy).toBe('no-referrer')
+    expect(new Headers(options.headers).has('authorization')).toBe(false)
+    if (url.includes('/users/'))
+      return Response.json({ login: 'someone', type: 'User', created_at: '2025-01-01T00:00:00Z' })
+    if (url.includes('/v4/')) return Response.json({ contributions: calendar })
+    return Response.json({ items: [], incomplete_results: false, total_count: 0 })
+  })
+  vi.stubGlobal('fetch', request)
+  const result = await directPublic('someone', 2025, new AbortController().signal)
+  expect(result?.privateIncluded).toBe(false)
+  expect(result?.current.days).toEqual(calendar)
+  expect(
+    request.mock.calls.every(([url]) =>
+      ['api.github.com', 'github-contributions-api.jogruber.de'].includes(new URL(url).hostname),
+    ),
+  ).toBe(true)
+})
+
+it('keeps private failures and app rate limits out of the browser fallback', async () => {
+  const { loadUser } = await import('../src/client')
+  for (const [secret, message] of [
+    [true, 'GitHub is limiting requests.'],
+    [false, 'Too many requests.'],
+  ] as const) {
+    const request = vi.fn(async () => Response.json({ error: message }, { status: 429 }))
+    vi.stubGlobal('fetch', request)
+    await expect(loadUser('someone', 2025, secret, new AbortController().signal)).rejects.toThrow(message)
+    expect(request).toHaveBeenCalledOnce()
+  }
+})

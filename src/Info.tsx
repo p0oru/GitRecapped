@@ -18,7 +18,8 @@ function Privacy() {
         <a href="https://github.com/grubersjoe/github-contributions-api">
           Jo Gruber’s GitHub Contributions API
         </a>
-        . Private requests never use this mirror. Public results and README images can be cached for 15
+        . If GitHub limits the Worker, your browser can request public data directly from GitHub and this
+        mirror. Private requests never use the mirror. Public results and README images can be cached for 15
         minutes for the current year and six hours for earlier years.
       </p>
       <p>

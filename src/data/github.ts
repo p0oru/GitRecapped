@@ -70,7 +70,7 @@ export class GitHub {
   private readonly publicReads = new Map<string, Promise<{ response: Response; body: string }>>()
   private readonly pausedResources = new Set<string>()
 
-  constructor(private readonly signal?: AbortSignal) {}
+  constructor(private readonly signal?: AbortSignal, readonly browserPublic = false) {}
 
   private async run<T>(operation: () => Promise<T>) {
     if (this.active >= MAX_CONNECTIONS) {
@@ -89,6 +89,10 @@ export class GitHub {
   }
 
   private async request(target: string, options: Options) {
+    if (this.browserPublic && (options.token || options.body ||
+      ![API,'https://github-contributions-api.jogruber.de'].includes(new URL(target).origin))) {
+      throw new GitHubDataError(502, 'Only public JSON sources are available in the browser.')
+    }
     const rest = target.startsWith(API) && !options.token
     const resource = target.startsWith('https://github-contributions-api.jogruber.de/') ? 'calendar' : rest ? target.startsWith(`${API}/search/`) ? 'search' : 'core' : 'web'
     const headers: Record<string, string> = {
@@ -97,6 +101,11 @@ export class GitHub {
       Accept: rest || options.token ? 'application/vnd.github+json' : options.webJson ? 'application/json' : 'text/html',
     }
     if (rest || options.token) headers['X-GitHub-Api-Version'] = '2022-11-28'
+    if (this.browserPublic) {
+      delete headers['User-Agent']
+      delete headers['X-GitHub-Api-Version']
+      headers.Accept = 'application/json'
+    }
     if (options.fragment) headers['X-Requested-With'] = 'XMLHttpRequest'
     if (options.token) {
       headers.Authorization = `Bearer ${options.token}`
@@ -117,7 +126,8 @@ export class GitHub {
           const signal = this.signal ? AbortSignal.any([timeout, this.signal]) : timeout
           const response = await fetch(target, {
             method: options.body ? 'POST' : 'GET', body: options.body, headers, signal,
-            redirect: options.token ? 'error' : 'follow',
+            redirect: options.token || this.browserPublic ? 'error' : 'follow',
+            ...(this.browserPublic ? {credentials:'omit',referrerPolicy:'no-referrer'} as const : {}),
           })
           const error = response.ok ? null : errorFor(response)
           if (!options.token && (error?.status === 429 || response.headers.get('x-ratelimit-remaining') === '0')) {

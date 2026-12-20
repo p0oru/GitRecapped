@@ -36,6 +36,12 @@ export async function loadUser(
       signal: timeout.signal,
     })
     const data = await res.json().catch(() => null)
+    const githubLimited = res.status === 429 && data?.error?.startsWith('GitHub is limiting')
+    if (!includePrivate && (githubLimited || res.status === 502)) {
+      const { directPublic } = await import('./data/direct')
+      const recovered = await directPublic(login, year, timeout.signal).catch(() => null)
+      if (recovered) return recovered
+    }
     if (!res.ok)
       throw new Error(
         typeof data?.error === 'string' ? data.error : 'GitHub is temporarily unavailable. Try again.',

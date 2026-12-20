@@ -28,7 +28,7 @@ const headers = {
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Content-Security-Policy':
-    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://gitrecapped-api.puru.live; connect-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://gitrecapped-api.puru.live; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'",
+    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://gitrecapped-api.puru.live; connect-src 'self' data: blob: https://api.github.com https://github-contributions-api.jogruber.de https://github.com https://avatars.githubusercontent.com https://gitrecapped-api.puru.live; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'",
 }
 const validPath = (path: string) =>
   /^\/(?:index\.html|social\.png|favicon\.svg|assets\/[\w.-]+\.(?:woff2|css|js|svg|png))$/.test(path)

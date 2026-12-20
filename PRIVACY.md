@@ -4,7 +4,7 @@ GitRecapped serves the web app and API through Cloudflare. We use no advertising
 
 ## Public lookups
 
-A lookup sends the username and year to the API. The Worker reads the public GitHub profile and activity history. When a complete public calendar is unavailable, the Worker can send only the username and year to [Jo Gruber's GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). The browser loads public avatars from GitHub.
+A lookup sends the username and year to the API. The Worker reads the public GitHub profile and activity history. When a complete public calendar is unavailable, the Worker can send only the username and year to [Jo Gruber's GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api). If the Worker cannot read GitHub activity because of an upstream limit or outage, your browser may request public data directly from the GitHub REST API and the calendar mirror. Those services then receive your IP address, the public account name and query dates. The browser loads public avatars from GitHub.
 
 Public API responses and README images are normally cached for 15 minutes for the current year or six hours for earlier years. Incomplete results can expire after one minute. GitHub can separately cache images shown in a README. Public contribution totals may include anonymous private counts the account owner publishes. Review [GitHub's contribution settings](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements) to change profile visibility.
 

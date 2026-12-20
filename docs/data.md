@@ -21,6 +21,8 @@ If GitHub does not return a complete calendar, the public Worker can request the
 
 When the monthly profile timeline is incomplete, [GitHub REST search](https://docs.github.com/en/rest/search/search) can supply public commit counts by author date and issue and pull request counts by creation date. Incomplete search responses do not count. GitHub indexes commits under different rules from the contribution calendar. The app marks these results and avoids comparing search counts to profile counts. Review totals remain unavailable. This path samples the first 100 results per category for repository activity, checks the author's login and date for the schedule, and deduplicates matching commit IDs. The repository total remains unavailable when coverage is incomplete.
 
+When the Worker returns an upstream GitHub rate limit or gateway error, the public client can use a direct JSON fallback. It verifies the profile through the GitHub REST API, reads a complete calendar from the mirror and requests public search data. These requests omit credentials and referrers. The fallback skips private requests, invalid profiles and GitRecapped’s own rate limits.
+
 ## Private activity
 
 If a signed-in developer opts in, the worker queries the GraphQL `viewer` and checks the login. It requests only daily counts and period totals for commits, opened pull requests and issues, and reviews. GitHub decides which contributions the authorization can see. Activity in a repository may be restricted by the app's access to it and by GitHub's privacy settings.

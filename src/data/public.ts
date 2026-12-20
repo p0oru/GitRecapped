@@ -43,7 +43,8 @@ export async function publicProfile(client: GitHub, login: string): Promise<Prof
       login: data.login, name: data.name, avatar: safeAvatar(data.avatar_url, data.login),
       createdAt: data.created_at,
     }
-  } catch {
+  } catch (error) {
+    if (client.browserPublic) throw error
     const { body } = await client.html(url(SITE, `/${login}`), { essential: true })
     const canonical = htmlText(body.match(/<span\b[^>]+itemprop="additionalName"[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? '')
     if (!validLogin(canonical)) {
@@ -285,6 +286,7 @@ export async function publicYear(client: GitHub, profile: Profile, period: Perio
 
   const periods = monthPeriods(period, result.days, profile.createdAt)
   const monthly = await Promise.all(periods.map(async month => {
+    if (client.browserPublic) return null
     try {
       const { body } = await client.html(url(SITE, `/${profile.login}`, {
         tab: 'overview', from: month.from, to: month.through, include_header: 'no',
