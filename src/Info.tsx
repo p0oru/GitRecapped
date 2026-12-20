@@ -24,7 +24,7 @@ function Privacy() {
       <p>
         GitHub may already display anonymous counts of private or restricted contributions on your public
         calendar. Anyone opening a public link can see those counts. You can change{' '}
-        <a href="https://docs.github.com/en/account-and-profile/how-tos/profile-customization/manage-contribution-settings">
+        <a href="https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements">
           your contribution settings on GitHub
         </a>
         .

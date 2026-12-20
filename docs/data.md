@@ -27,7 +27,7 @@ If a signed-in developer opts in, the worker queries the GraphQL `viewer` and ch
 
 The response uses public sources for repository names, languages, timestamps, contacts, merges and closures. Authorized GraphQL aggregates are available only to the account's private recap and bypass shared caches. The public share and README paths independently read the unauthenticated profile. Anonymized counts already published on that profile can appear there.
 
-[GraphQL contributions collection](https://docs.github.com/en/graphql/reference/objects#contributionscollection) · [GitHub App user access tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+[GraphQL contributions collection](https://docs.github.com/en/graphql/reference/users#object-contributionscollection) · [GitHub App user access tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
 
 ## Fetching and failure handling
 
