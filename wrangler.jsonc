@@ -8,7 +8,7 @@
   "routes": [{ "pattern": "gitrecapped-api.puru.live", "custom_domain": true }],
   "observability": { "enabled": false },
   "vars": {
-    "SITE_URL": "https://p0oru.github.io/GitRecapped/"
+    "SITE_URL": "https://gitrecapped.puru.live/"
   },
   "durable_objects": {
     "bindings": [{ "name": "AUTH_STORE", "class_name": "AuthStore" }]

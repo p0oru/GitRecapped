@@ -12,6 +12,9 @@ permissions:
 
 jobs:
   check:
+    concurrency:
+      group: gitrecapped-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -31,10 +34,16 @@ jobs:
       - run: npx wrangler deploy --dry-run
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e -- --project=chromium --project=mobile
+      - run: npx wrangler deploy --dry-run -c site/wrangler.jsonc
+      - name: Publish tested files to Cloudflare
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          PUBLISH_KEY: ${{ secrets.PUBLISH_KEY }}
+        run: node scripts/publish.mjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
-          path: dist
+          path: redirect
 
   deploy:
     needs: check
@@ -50,7 +59,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish static site
+      - name: Update old Pages redirect
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 

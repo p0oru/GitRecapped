@@ -1,6 +1,6 @@
 # Cloudflare Worker
 
-GitHub Pages serves the frontend at [p0oru.github.io/GitRecapped](https://p0oru.github.io/GitRecapped/). The `gitrecapped-api` Worker handles GitHub requests, sign-in and dynamic README cards. Public recaps and cards work with no GitHub credentials.
+Cloudflare serves the frontend at [gitrecapped.puru.live](https://gitrecapped.puru.live/). The `gitrecapped-api` Worker handles GitHub requests, sign-in and dynamic README cards. Public recaps and cards work with no GitHub credentials.
 
 ## Deploy the Worker
 
@@ -12,7 +12,7 @@ The Worker allows the browser app's origin from `SITE_URL`, which also sets the 
 
 ## Enable GitHub sign-in
 
-1. [Register a GitHub App](https://github.com/settings/apps/new) and set its homepage to the deployed frontend URL. Set the callback URL to `https://gitrecapped-api.<your-subdomain>.workers.dev/api/auth/callback`. Use the exact Worker origin that the frontend uses.
+1. [Register a GitHub App](https://github.com/settings/apps/new) and set its homepage to the deployed frontend URL. Set the callback URL to `https://gitrecapped-api.puru.live/api/auth/callback`. Use the exact Worker origin that the frontend uses.
 2. Turn off the webhook and leave **Request user authorization (OAuth) during installation** unchecked. Enable expiring user authorization tokens and choose **Any account** for installability. Leave repository, organization and account permissions unset. GitHub Apps have read-only Metadata permission by default. No app private key is needed.
 3. Add the app's client ID, generated client secret and a separate high-entropy session secret through Wrangler. Generate the session secret with at least 32 random bytes and encode it as hex or base64.
 
@@ -31,11 +31,11 @@ GitHub controls what a GitHub App user access token can see. Its access is limit
 Start the API and the frontend in separate terminals.
 
 ```sh
-npx wrangler dev --port 8787 --var SITE_URL:http://127.0.0.1:5173/GitRecapped/
+npx wrangler dev --port 8787 --var SITE_URL:http://127.0.0.1:5173/
 npm run dev
 ```
 
-Set `VITE_API_BASE=http://127.0.0.1:8787` in the frontend's `.env.local` and open `http://127.0.0.1:5173/GitRecapped/`. For real sign-in, use a development GitHub App with callback `http://127.0.0.1:8787/api/auth/callback` and put the three Worker secrets in a local `.dev.vars` file. Leave this file out of version control.
+Set `VITE_API_BASE=http://127.0.0.1:8787` in the frontend's `.env.local` and open `http://127.0.0.1:5173/`. For real sign-in, use a development GitHub App with callback `http://127.0.0.1:8787/api/auth/callback` and put the three Worker secrets in a local `.dev.vars` file. Leave this file out of version control.
 
 ## API behavior
 

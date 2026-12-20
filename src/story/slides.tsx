@@ -341,7 +341,7 @@ function Summary({ recap, frame, onShare, onReplay, onBattle }: Options) {
       <div>
         <div className="story-summary-head"><Avatar profile={recap.profile} /><Title frame={frame} /></div>
         <Facts facts={frame.facts} />
-        <a className="story-summary-brand" href={SITE}>GitRecapped <span>p0oru.github.io/GitRecapped</span></a>
+        <a className="story-summary-brand" href={SITE}>GitRecapped <span>gitrecapped.puru.live</span></a>
       </div>
       {recap.stats.dna && <img src={svgSource(recap.stats.dna)} alt="Coding DNA activity fingerprint" />}
     </div>

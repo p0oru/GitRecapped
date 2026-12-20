@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const baseURL = process.env.GITRECAPPED_TEST_URL ?? 'http://127.0.0.1:5173/GitRecapped/'
+const baseURL = process.env.GITRECAPPED_TEST_URL ?? 'http://127.0.0.1:5173/'
 const externalServer = Boolean(process.env.GITRECAPPED_TEST_URL)
 
 export default defineConfig({

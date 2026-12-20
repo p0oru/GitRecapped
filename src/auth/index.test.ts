@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { authHeaders, getSession, signIn, signOut } from './index'
 
 const api = 'https://gitrecapped-api.workers.dev'
-const site = 'https://p0oru.github.io/GitRecapped/'
+const site = 'https://gitrecapped.puru.live/'
 const ticket = 't'.repeat(43)
 const verifier = 'v'.repeat(43)
 const token = 'a'.repeat(43)

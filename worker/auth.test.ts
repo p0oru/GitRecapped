@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AuthStore, authRoute, getPrivateSession } from './auth'
 
 const api = 'https://gitrecapped-api.workers.dev'
-const site = new URL('https://p0oru.github.io/GitRecapped/')
+const site = new URL('https://gitrecapped.puru.live/')
 const githubToken = 'ghu_testtoken'
 const verifier = 'a'.repeat(43)
 

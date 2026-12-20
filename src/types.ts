@@ -51,6 +51,6 @@ export interface ShareProps {
   onClose:()=>void; apiBase:string; url:string
 }
 export const SLIDE_MS=9500
-export const SITE='https://p0oru.github.io/GitRecapped/'
+export const SITE='https://gitrecapped.puru.live/'
 export const REPO='https://github.com/p0oru/GitRecapped'
 

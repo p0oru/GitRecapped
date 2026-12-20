@@ -25,7 +25,7 @@ test.describe('live deployment', () => {
     await page.getByRole('combobox', { name: 'Year', exact: true }).selectOption('2025')
     await page.getByRole('button', { name: 'Generate recap' }).click()
     await expect(page.locator('[data-slide="welcome"]')).toContainText(/p0oru|puru/i, { timeout: 65_000 })
-    await expect(page).toHaveURL(/\/GitRecapped\/\?[^#]*user=p0oru/)
+    await expect(page).toHaveURL(/\/\?[^#]*user=p0oru/)
     await page.reload()
     await expect(page.locator('[data-slide="welcome"]')).toBeVisible({ timeout: 15_000 })
     await page.getByRole('button', { name: 'Skip to summary' }).click()
@@ -69,7 +69,7 @@ test.describe('live deployment', () => {
     const repeated = await request.get(image)
     expect(await repeated.text()).toBe(svg)
 
-    const recap = 'https://p0oru.github.io/GitRecapped/?user=p0oru&year=2025'
+    const recap = 'https://gitrecapped.puru.live/?user=p0oru&year=2025'
     const markdown = `[![p0oru's 2025 GitRecapped](<${image}>)](<${recap}>)`
     let html: string
     if (process.env.GITRECAPPED_TEST_GH_CLI === '1') {

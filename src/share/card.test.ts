@@ -17,7 +17,7 @@ describe('README recap cards', () => {
     for (const card of [full, compact]) {
       expect(card).toContain('@pixel-loop')
       expect(card).toContain('Contributions')
-      expect(card).toContain('p0oru.github.io/GitRecapped')
+      expect(card).toContain('gitrecapped.puru.live')
     }
   })
 
@@ -31,7 +31,7 @@ describe('README recap cards', () => {
 
   it('creates a linked card using the public image and recap URLs', () => {
     const image = cardEndpoint('https://api.example.net/', recap, 'light', 'compact')
-    const url = 'https://p0oru.github.io/GitRecapped/?user=pixel-loop&year=2025'
+    const url = 'https://gitrecapped.puru.live/?user=pixel-loop&year=2025'
     expect(image).toBe('https://api.example.net/api/card?user=pixel-loop&year=2025&theme=light&variant=compact')
     expect(cardMarkdown(recap, image, url)).toBe(`[![pixel-loop's 2025 GitRecapped](<${image}>)](<${url}>)`)
   })

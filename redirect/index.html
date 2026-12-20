@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <title>GitRecapped has moved</title>
+  <script>
+    const target = new URL('https://gitrecapped.puru.live/')
+    const query = new URLSearchParams(location.search)
+    for (const name of ['user','vs','year','demo','page']) {
+      if (query.has(name)) target.searchParams.set(name,query.get(name))
+    }
+    location.replace(target.href)
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://gitrecapped.puru.live/"></noscript>
+</head>
+<body><a href="https://gitrecapped.puru.live/">Open GitRecapped</a></body>
+</html>
+

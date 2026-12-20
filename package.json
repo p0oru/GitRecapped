@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "e2e": "playwright test",
     "preview": "vite preview",
-    "worker": "wrangler dev --port 8787 --var SITE_URL:http://127.0.0.1:5173/GitRecapped/"
+    "worker": "wrangler dev --port 8787 --var SITE_URL:http://127.0.0.1:5173/"
   },
   "repository": {
     "type": "git",
@@ -23,7 +23,7 @@
   "bugs": {
     "url": "https://github.com/p0oru/GitRecapped/issues"
   },
-  "homepage": "https://p0oru.github.io/GitRecapped/",
+  "homepage": "https://gitrecapped.puru.live/",
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",

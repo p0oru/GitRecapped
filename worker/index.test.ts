@@ -18,7 +18,7 @@ vi.mock('./auth', async (importOriginal) => ({
   getPrivateSession: vi.fn(),
 }))
 
-const origin = 'https://p0oru.github.io'
+const origin = 'https://gitrecapped.puru.live'
 const api = 'https://gitrecapped-api.workers.dev'
 const current: Dataset['current'] = {
   year: 2025,

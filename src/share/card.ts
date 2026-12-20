@@ -80,7 +80,7 @@ export function renderCard(recap: Recap, theme: CardTheme, variant: CardVariant)
       ${columns}
       ${detailed}
       <path d="M26 ${height - 38}H${width - 26}" stroke="${line}"/>
-      <text x="26" y="${height - 16}" fill="${muted}" font-size="12">${new URL(SITE).host}/GitRecapped</text>
+      <text x="26" y="${height - 16}" fill="${muted}" font-size="12">${new URL(SITE).host}</text>
     </g>
   </svg>`
 }

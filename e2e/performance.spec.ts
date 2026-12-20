@@ -34,7 +34,7 @@ test('production landing loads its assets under a mobile network budget', async 
   await info.attach('mobile-performance.json', { body: JSON.stringify(performance, null, 2), contentType: 'application/json' })
   expect(failedAssets).toEqual([])
   expect(performance.assetPaths.length).toBeGreaterThan(0)
-  expect(performance.assetPaths.every((name) => name.startsWith('/GitRecapped/assets/'))).toBe(true)
+  expect(performance.assetPaths.every((name) => name.startsWith('/assets/'))).toBe(true)
   expect(performance.assetPaths.some((name) => /\.woff2$/.test(name))).toBe(true)
   expect(performance.assetPaths.some((name) => /\/(?:share|video|index[^/]*mediabunny)[.-]/i.test(name))).toBe(false)
   expect(performance.transferBytes).toBeLessThan(620_000)
