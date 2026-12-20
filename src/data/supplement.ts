@@ -43,7 +43,7 @@ async function pages<T>(client: GitHub, first: string, maxPages: number) {
   return { items, complete: !target }
 }
 
-async function languages(client: GitHub, repo: Repo) {
+export async function languages(client: GitHub, repo: Repo) {
   try {
     const { data } = await client.json<Record<string, number>>(url(API, `/repos/${repo.name}/languages`))
     const ordered = Object.entries(data)
@@ -74,7 +74,7 @@ async function commitHistoryPage(client: GitHub, profile: Profile, period: Perio
   }
 }
 
-async function timestampSample(client: GitHub, profile: Profile, year: YearData, period: Period, repo: string | undefined) {
+export async function timestampSample(client: GitHub, profile: Profile, year: YearData, period: Period, repo: string | undefined) {
   if (!repo) return
   const { items, complete } = await pages<{
     sha: string

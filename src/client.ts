@@ -53,6 +53,10 @@ export async function loadUser(
       data.current.source === 'demo'
     )
       throw new Error('The response was incomplete. Try again.')
+    if (!includePrivate && (data.current.incompleteLanguages || data.previous?.incompleteLanguages)) {
+      const { completePublicSamples } = await import('./data/direct')
+      await completePublicSamples(data, timeout.signal).catch(() => undefined)
+    }
     return data as Dataset
   } catch (error) {
     if (timeout.signal.aborted) throw new Error('GitHub took too long to respond. Try again.')

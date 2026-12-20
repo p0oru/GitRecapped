@@ -38,3 +38,5 @@ The calendar defines the date range and tells the worker which months have activ
 The worker caches completed public responses and uses a shorter lifetime when calendar or activity data is missing. If a month fails, period totals derived from the monthly activity headings are unavailable. Present repository rows remain usable as a sample. If the public profile REST endpoint is rate-limited, the worker can read the public profile page. GitHub can change its fragment markup. An unrecognized date or calendar shape leaves the affected figures unavailable.
 
 [GitHub REST rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) · [GitHub REST pagination](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api) · [Worker limits](https://developers.cloudflare.com/workers/platform/limits/)
+
+When language data is incomplete, the browser requests missing readings for up to two sampled public repositories. If commit timestamps are also missing, it checks the most active sampled repository for attributable author dates. The README image can have less detail because it uses only server data.

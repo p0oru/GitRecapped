@@ -100,3 +100,27 @@ it('keeps private failures and app rate limits out of the browser fallback', asy
     expect(request).toHaveBeenCalledOnce()
   }
 })
+
+it('fills only missing public language and schedule samples', async () => {
+  const { completePublicSamples } = await import('../src/data/direct')
+  const dataset = demo(2025)
+  dataset.current.source = 'public'
+  dataset.current.incompleteLanguages = true
+  dataset.current.repos[0].languages = {}
+  dataset.current.timestamps = []
+  const request = vi.fn(async (url: string) =>
+    url.includes('/languages')
+      ? Response.json({ TypeScript: 1000 })
+      : Response.json([
+          { sha: 'one', author: dataset.profile, commit: { author: { date: '2025-02-01T10:00:00Z' } } },
+        ]),
+  )
+  vi.stubGlobal('fetch', request)
+  await completePublicSamples({ ...dataset, privateIncluded: true }, new AbortController().signal)
+  expect(request).not.toHaveBeenCalled()
+  await completePublicSamples(dataset, new AbortController().signal)
+  expect(request).toHaveBeenCalledTimes(2)
+  expect(dataset.current.incompleteLanguages).toBe(false)
+  expect(dataset.current.repos[0].languages).toEqual({ TypeScript: 1000 })
+  expect(dataset.current.timestamps).toHaveLength(1)
+})
