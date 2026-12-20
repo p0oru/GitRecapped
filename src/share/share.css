@@ -1,0 +1,54 @@
+.gr-share {
+  color: var(--ink);
+  background: #18181c;
+  border: 1px solid #53515a;
+  border-radius: 0;
+  font-family: var(--body);
+  margin: auto;
+  max-height: min(88dvh, 790px);
+  max-width: min(44rem, calc(100vw - 1.3rem));
+  padding: 0;
+  width: 100%;
+}
+.gr-share::backdrop { background: #09090cd1; backdrop-filter: blur(6px); }
+.gr-share-inner { padding: clamp(1rem, 3.7vw, 2.1rem); }
+.gr-share-header { align-items: flex-start; display: flex; justify-content: space-between; gap: .5rem; }
+.gr-share-handle { color: var(--lime); font: 500 .73rem var(--mono); margin: 0 0 .5rem; overflow-wrap: anywhere; }
+.gr-share h2 { font: 800 clamp(2.1rem, 7vw, 3rem)/.97 var(--display); letter-spacing: -.055em; margin: 0; }
+.gr-share h3 { font: 750 1.4rem/1.1 var(--display); margin: 0; }
+.gr-share-close { background: #27272d; border: 1px solid #46454f; display: grid; flex: 0 0 2.65rem; min-height: 2.65rem; place-items: center; }
+.gr-share-tabs { border-bottom: 1px solid #43424a; display: flex; gap: clamp(.55rem, 4vw, 1.7rem); margin: 1.25rem 0 1.4rem; }
+.gr-share button, .gr-share a { cursor: pointer; }
+.gr-share :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.gr-share button:disabled { cursor: default; opacity: .48; }
+.gr-share-tabs button { border: 0; border-bottom: 2px solid transparent; color: #d2cfd7; background: transparent; min-height: 2.55rem; padding: 0 .15rem; }
+.gr-share-tabs button[aria-pressed='true'] { border-bottom-color: var(--lime); color: var(--lime); font-weight: 700; }
+.gr-share-split { align-items: start; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 1.8rem); }
+.gr-share-preview { align-items: center; background: #111115; border: 1px solid #414048; color: #c7c3cf; display: flex; justify-content: center; min-height: 13rem; padding: .6rem; }
+.gr-share-preview img { height: auto; max-height: 21rem; max-width: 100%; object-fit: contain; }
+.gr-share-readme-preview { min-height: 7rem; }
+.gr-share-readme-preview img { max-height: 17rem; }
+.gr-share-fields { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
+.gr-share label { color: #dedbe4; display: block; font-size: .89rem; font-weight: 650; min-width: 0; }
+.gr-share label :is(input, select, textarea) { background: #212126; border: 1px solid #52515c; border-radius: 0; color: var(--ink); display: block; font: 500 .88rem var(--body); margin-top: .35rem; min-height: 2.55rem; padding: .5rem .63rem; width: 100%; }
+.gr-share textarea { resize: vertical; }
+.gr-share-format { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.gr-share-note { color: #c4c0cd; font-size: .88rem; margin: 0; }
+.gr-share h3 + .gr-share-note { margin-top: .5rem; }
+.gr-share-actions, .gr-share-networks { display: flex; flex-wrap: wrap; gap: .6rem; }
+.gr-share-primary, .gr-share-secondary, .gr-share-networks a { align-items: center; display: inline-flex; font-size: .88rem; font-weight: 750; gap: .45rem; justify-content: center; min-height: 2.65rem; padding: .48rem .8rem; }
+.gr-share-primary { background: var(--lime); border: 1px solid var(--lime); color: #15190d; }
+.gr-share-secondary, .gr-share-networks a { background: #24242a; border: 1px solid #4a4952; color: var(--ink); text-decoration: none; }
+.gr-share-primary:hover:enabled { background: #d6ff83; }
+.gr-share-secondary:hover:enabled, .gr-share-networks a:hover, .gr-share-close:hover { background: #35343d; }
+.gr-share-video > .gr-share-primary, .gr-share-encoding .gr-share-secondary { align-self: flex-start; }
+.gr-share-encoding { display: flex; flex-direction: column; gap: .6rem; }
+.gr-share-encoding > div { display: flex; justify-content: space-between; }
+.gr-share-encoding progress { accent-color: var(--lime); height: .9rem; width: 100%; }
+.gr-share-notice { color: #d1cdda; font-size: .85rem; margin: .75rem 0 0; min-height: 1.3em; }
+@media (max-width: 560px) {
+  .gr-share { max-height: 91dvh; }
+  .gr-share-split { grid-template-columns: 1fr; }
+  .gr-share-preview { min-height: 7rem; }
+  .gr-share-preview img { max-height: min(32dvh, 16rem); }
+}

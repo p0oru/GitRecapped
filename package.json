@@ -1,8 +1,7 @@
 {
   "name": "gitrecapped",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Animated annual GitHub recaps, profile comparisons and shareable cards",
   "scripts": {
     "test": "vitest run",
     "dev": "vite",
@@ -10,20 +9,21 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "e2e": "playwright test",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "worker": "wrangler dev --port 8787 --var SITE_URL:http://127.0.0.1:5173/GitRecapped/"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/p0oru/GitRecapped.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Puru Singh",
   "license": "MIT",
   "type": "module",
   "bugs": {
     "url": "https://github.com/p0oru/GitRecapped/issues"
   },
-  "homepage": "https://github.com/p0oru/GitRecapped#readme",
+  "homepage": "https://p0oru.github.io/GitRecapped/",
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
@@ -56,5 +56,6 @@
     "vite": "^8.4.4",
     "vitest": "^5.1.2",
     "wrangler": "^4.176.0"
-  }
+  },
+  "private": true
 }
