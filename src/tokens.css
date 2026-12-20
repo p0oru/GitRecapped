@@ -1,0 +1,8 @@
+:root {
+  --black:#0a0a0c; --panel:#17171b; --ink:#f6f5ee; --muted:#aaa9b3; --line:#34343b;
+  --lime:#c1fc43; --purple:#a184ff; --orange:#ff793e; --pink:#ff8bc2; --blue:#66b6ff;
+  --display:'Bricolage Grotesque Variable',sans-serif; --body:'Space Grotesk Variable',sans-serif;
+  --mono:'JetBrains Mono Variable',monospace;
+  color-scheme:dark;
+}
+
