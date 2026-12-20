@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest a change to GitRecapped.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to do?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would it work with public GitHub data?
+
