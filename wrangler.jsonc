@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "gitrecapped-api",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "gitrecapped-api.puru.live", "custom_domain": true }],
+  "observability": { "enabled": false },
+  "vars": {
+    "SITE_URL": "https://p0oru.github.io/GitRecapped/"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "AUTH_STORE", "class_name": "AuthStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AuthStore"] }],
+  "ratelimits": [
+    { "name": "AUTH_LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } },
+    { "name": "PUBLIC_LIMIT", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }
+  ]
+}
